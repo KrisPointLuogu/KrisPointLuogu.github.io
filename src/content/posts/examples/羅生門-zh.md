@@ -7,7 +7,7 @@ tags:
 lang: zh
 abbrlink: rashomon
 pin: 0
-draft: false
+draft: true
 ---
 
 ![_Here's the description of the picture](https://image.radishzz.cc/picsmaller/06.webp)

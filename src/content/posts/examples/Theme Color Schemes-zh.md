@@ -7,7 +7,7 @@ toc: false
 lang: zh
 abbrlink: theme-color-schemes
 pin: 0
-draft: false
+draft: true
 ---
 
 Retypeset 基于 [OKLCH](https://oklch.com/) 颜色空间来定义主题配色，默认为模拟印刷风格的黑白灰配色。
