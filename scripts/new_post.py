@@ -45,7 +45,7 @@ def main() -> int:
     title = sys.argv[1].strip()
     default_slug = datetime.now().strftime("%Y%m%d-%H%M")
 
-    slug = ask("slug", default_slug).strip("/")
+    slug = ask("slug", default_slug).strip("/").lower().replace(" ", "-")
     if slug.endswith(".md"):
         slug = slug[:-3]
 

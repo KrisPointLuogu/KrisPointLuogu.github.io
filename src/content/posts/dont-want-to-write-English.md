@@ -9,7 +9,7 @@ draft: false
 pin: 0
 toc: true
 lang: "en"
-abbrlink: "dont-want-to-write-English"
+abbrlink: "dont-want-to-write-english"
 ---
 
 # I DONT FUCKING WANT TO WRITE DOWN ENGLISH
