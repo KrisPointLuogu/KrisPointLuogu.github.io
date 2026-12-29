@@ -312,3 +312,322 @@ $$
 再往深一点，旋转矩阵还是正交矩阵，满足 $R^T R = I$，而且 $\det R = 1$，这也是它只旋转、不拉伸的原因
 
 三维的旋转其实也是一个道理，只是基向量变成了 $\vec{i}, \vec{j}, \vec{k}$ 三个。不过三维会涉及绕哪个轴转、旋转顺序这些问题，甚至还有万向锁，这里先挖个坑，以后再填
+
+
+## 最后的最后
+这里附上一段manim代码，用于可视化旋转矩阵的推导过程
+
+预览：
+<video autoplay loop muted playsinline width="100%">
+  <source src="/videos/RotationMatrixDerivation.mp4" type="video/mp4">
+</video>
+
+这视频怎么必须传public啊好烦啊
+
+```python
+from manim import *
+import numpy as np
+
+MONO = "JetBrains Mono"
+
+
+def T(s, **kwargs):
+    return Text(s, font=MONO, weight="MEDIUM", **kwargs)
+
+
+class RotationMatrixDerivation(Scene):
+    def construct(self):
+        # 自定义 LaTeX 模板：加载 xcolor 的 HTML 颜色选项，供 \textcolor[HTML]{...} 使用
+        color_template = TexTemplate()
+        color_template.add_to_preamble(r"\usepackage[HTML]{xcolor}")
+
+        title = T("用基向量推导旋转矩阵", font_size=26).to_edge(UP, buff=0.3)
+        self.play(Write(title), run_time=0.7)
+
+        # ===== 坐标系固定左侧 =====
+        axes = Axes(
+            x_range=[-1.2, 2.0, 1],
+            y_range=[-1.2, 2.0, 1],
+            x_length=4.5,
+            y_length=4.5,
+            tips=False,
+        ).shift(LEFT * 3.0 + DOWN * 0.3)
+        origin = axes.c2p(0, 0)
+        unit_len = axes.c2p(1, 0)[0] - origin[0]
+        circle = Circle(radius=unit_len, color=GRAY, stroke_opacity=0.35).move_to(origin)
+
+        self.play(Create(axes), run_time=0.7)
+        self.play(Create(circle), run_time=0.5)
+
+        e1 = Arrow(origin, axes.c2p(1, 0), color=RED, buff=0, tip_length=0.16)
+        e2 = Arrow(origin, axes.c2p(0, 1), color=GREEN, buff=0, tip_length=0.16)
+        lab_e1 = MathTex(r"e_1", font_size=28, color=RED).next_to(axes.c2p(1, 0), DOWN + RIGHT, buff=0.05)
+        lab_e2 = MathTex(r"e_2", font_size=28, color=GREEN).next_to(axes.c2p(0, 1), LEFT, buff=0.05)
+
+        self.play(GrowArrow(e1), GrowArrow(e2), FadeIn(lab_e1), FadeIn(lab_e2), run_time=0.9)
+        self.wait(0.3)
+
+        text_anchor = [1.5, 2.0, 0]
+        theta_val = PI / 3
+
+        # ===== ① 旋转 e1，弧随线转 =====
+        step1 = T("① 把 e₁ 绕原点旋转 θ", font_size=16).move_to(text_anchor)
+        self.play(Write(step1), run_time=0.4)
+        self.wait(0.2)
+
+        self.play(FadeOut(title), FadeOut(step1), FadeOut(lab_e1), FadeOut(lab_e2), run_time=0.4)
+
+        theta_tracker = ValueTracker(0)
+
+        e1_rot = always_redraw(
+            lambda: Arrow(
+                origin,
+                axes.c2p(np.cos(theta_tracker.get_value()), np.sin(theta_tracker.get_value())),
+                color=RED,
+                buff=0,
+                tip_length=0.16,
+            )
+        )
+        arc1 = always_redraw(
+            lambda: Arc(
+                radius=unit_len * 0.55,
+                start_angle=0,
+                angle=max(theta_tracker.get_value(), 0.001),
+                color=YELLOW,
+                arc_center=origin,
+            )
+        )
+        theta_lab1 = always_redraw(
+            lambda: MathTex(r"\theta", font_size=26, color=YELLOW).move_to(
+                origin
+                + np.array(
+                    [
+                        unit_len * 0.55 * 0.78 * np.cos(theta_tracker.get_value() / 2),
+                        unit_len * 0.55 * 0.78 * np.sin(theta_tracker.get_value() / 2),
+                        0,
+                    ]
+                )
+            )
+        )
+
+        self.remove(e1)
+        self.add(e1_rot, arc1, theta_lab1)
+        self.play(theta_tracker.animate.set_value(theta_val), run_time=1.5, rate_func=smooth)
+        self.wait(0.3)
+
+        self.remove(e1_rot, arc1, theta_lab1)
+        target_e1 = axes.c2p(np.cos(theta_val), np.sin(theta_val))
+        e1_fixed = Arrow(origin, target_e1, color=RED, buff=0, tip_length=0.16)
+        arc1_fixed = Arc(radius=unit_len * 0.55, start_angle=0, angle=theta_val, color=YELLOW, arc_center=origin)
+        theta_lab1_fixed = MathTex(r"\theta", font_size=26, color=YELLOW).move_to(
+            origin
+            + np.array(
+                [unit_len * 0.55 * 0.78 * np.cos(theta_val / 2), unit_len * 0.55 * 0.78 * np.sin(theta_val / 2), 0]
+            )
+        )
+        self.add(e1_fixed, arc1_fixed, theta_lab1_fixed)
+        lab_e1_rot = MathTex(r"e_1'", font_size=28, color=RED).next_to(target_e1, UP + RIGHT, buff=0.05)
+        self.play(Write(lab_e1_rot), run_time=0.3)
+        self.wait(0.2)
+
+        # ===== e1' 的直角三角形 =====
+        x_comp_end = axes.c2p(np.cos(theta_val), 0)
+        y_comp_end = axes.c2p(0, np.sin(theta_val))
+        x_seg = Line(origin, x_comp_end, color=RED, stroke_width=5)
+        y_seg = Line(origin, y_comp_end, color=RED, stroke_width=5)
+        drop_x = DashedLine(target_e1, x_comp_end, color=YELLOW, stroke_width=2)
+        drop_y = DashedLine(target_e1, y_comp_end, color=YELLOW, stroke_width=2)
+        adj_lab = MathTex(r"\cos\theta", font_size=24, color=RED).next_to((origin + x_comp_end) / 2, DOWN, buff=0.08)
+        opp_lab = MathTex(r"\sin\theta", font_size=24, color=RED).next_to((origin + y_comp_end) / 2, LEFT, buff=0.08)
+
+        self.play(Create(drop_x), Create(drop_y), run_time=0.3)
+        self.play(Create(x_seg), Create(y_seg), run_time=0.3)
+        self.play(Write(adj_lab), Write(opp_lab), run_time=0.4)
+        self.wait(0.3)
+
+        # 右侧：参数式 x = ..., y = ...
+        step2 = T("② e₁' 是单位向量，斜边 = 1", font_size=16).move_to(text_anchor)
+        step3 = T("   x = 斜边 · cosθ = cosθ", font_size=16).next_to(step2, DOWN, aligned_edge=LEFT, buff=0.25)
+        step4 = T("   y = 斜边 · sinθ = sinθ", font_size=16).next_to(step3, DOWN, aligned_edge=LEFT, buff=0.25)
+        e1_coord = MathTex(
+            r"e_1' = (\cos\theta,\, \sin\theta)",
+            font_size=32,
+            color=RED,
+        ).next_to(step4, DOWN, aligned_edge=LEFT, buff=0.3)
+
+        self.play(Write(step2), run_time=0.4)
+        self.play(Write(step3), Write(step4), run_time=0.6)
+        self.play(Write(e1_coord), run_time=0.5)
+        self.wait(0.5)
+
+        self.play(
+            FadeOut(x_seg),
+            FadeOut(y_seg),
+            FadeOut(drop_x),
+            FadeOut(drop_y),
+            FadeOut(adj_lab),
+            FadeOut(opp_lab),
+            FadeOut(arc1_fixed),
+            FadeOut(theta_lab1_fixed),
+            FadeOut(step2),
+            FadeOut(step3),
+            FadeOut(step4),
+            FadeOut(e1_coord),
+            run_time=0.4,
+        )
+
+        # ===== ③ 旋转 e2，弧随线转 =====
+        theta_tracker2 = ValueTracker(0)
+
+        e2_rot = always_redraw(
+            lambda: Arrow(
+                origin,
+                axes.c2p(-np.sin(theta_tracker2.get_value()), np.cos(theta_tracker2.get_value())),
+                color=GREEN,
+                buff=0,
+                tip_length=0.16,
+            )
+        )
+        arc2 = always_redraw(
+            lambda: Arc(
+                radius=unit_len * 0.45,
+                start_angle=PI / 2,
+                angle=max(theta_tracker2.get_value(), 0.001),
+                color=YELLOW,
+                arc_center=origin,
+            )
+        )
+        theta_lab2 = always_redraw(
+            lambda: MathTex(r"\theta", font_size=24, color=YELLOW).move_to(
+                origin
+                + np.array(
+                    [
+                        unit_len * 0.45 * 0.78 * np.cos(PI / 2 + theta_tracker2.get_value() / 2),
+                        unit_len * 0.45 * 0.78 * np.sin(PI / 2 + theta_tracker2.get_value() / 2),
+                        0,
+                    ]
+                )
+            )
+        )
+
+        self.remove(e2)
+        self.add(e2_rot, arc2, theta_lab2)
+        self.play(theta_tracker2.animate.set_value(theta_val), run_time=1.5, rate_func=smooth)
+        self.wait(0.3)
+
+        self.remove(e2_rot, arc2, theta_lab2)
+        target_e2 = axes.c2p(-np.sin(theta_val), np.cos(theta_val))
+        e2_fixed = Arrow(origin, target_e2, color=GREEN, buff=0, tip_length=0.16)
+        arc2_fixed = Arc(radius=unit_len * 0.45, start_angle=PI / 2, angle=theta_val, color=YELLOW, arc_center=origin)
+        mid2 = PI / 2 + theta_val / 2
+        theta_lab2_fixed = MathTex(r"\theta", font_size=24, color=YELLOW).move_to(
+            origin + np.array([unit_len * 0.45 * 0.78 * np.cos(mid2), unit_len * 0.45 * 0.78 * np.sin(mid2), 0])
+        )
+        self.add(e2_fixed, arc2_fixed, theta_lab2_fixed)
+        lab_e2_rot = MathTex(r"e_2'", font_size=28, color=GREEN).next_to(target_e2, LEFT + UP, buff=0.05)
+        self.play(Write(lab_e2_rot), run_time=0.3)
+
+        y_comp_end2 = axes.c2p(0, np.cos(theta_val))
+        x_comp_end2 = axes.c2p(-np.sin(theta_val), 0)
+        y_seg2 = Line(origin, y_comp_end2, color=GREEN, stroke_width=5)
+        x_seg2 = Line(origin, x_comp_end2, color=GREEN, stroke_width=5)
+        drop_y2 = DashedLine(target_e2, y_comp_end2, color=YELLOW, stroke_width=2)
+        drop_x2 = DashedLine(target_e2, x_comp_end2, color=YELLOW, stroke_width=2)
+        adj_lab2 = MathTex(r"\cos\theta", font_size=24, color=GREEN).next_to(
+            (origin + y_comp_end2) / 2, LEFT, buff=0.08
+        )
+        opp_lab2 = MathTex(r"\sin\theta", font_size=24, color=GREEN).next_to(
+            (origin + x_comp_end2) / 2, DOWN, buff=0.08
+        )
+
+        self.play(Create(drop_y2), Create(drop_x2), run_time=0.3)
+        self.play(Create(y_seg2), Create(x_seg2), run_time=0.3)
+        self.play(Write(adj_lab2), Write(opp_lab2), run_time=0.4)
+        self.wait(0.3)
+
+        step5 = T("③ e₂' 与 y 轴夹角也是 θ", font_size=16).move_to(text_anchor)
+        step6 = T("   x = -斜边 · sinθ = -sinθ", font_size=16).next_to(step5, DOWN, aligned_edge=LEFT, buff=0.25)
+        step7 = T("   y = 斜边 · cosθ = cosθ", font_size=16).next_to(step6, DOWN, aligned_edge=LEFT, buff=0.25)
+        note = T("   （朝左，x 取负）", font_size=14, color=GRAY_A).next_to(step7, DOWN, aligned_edge=LEFT, buff=0.15)
+        e2_coord = MathTex(
+            r"e_2' = (-\sin\theta,\, \cos\theta)",
+            font_size=32,
+            color=GREEN,
+        ).next_to(note, DOWN, aligned_edge=LEFT, buff=0.25)
+
+        self.play(Write(step5), run_time=0.4)
+        self.play(Write(step6), Write(step7), run_time=0.6)
+        self.play(Write(note), run_time=0.4)
+        self.play(Write(e2_coord), run_time=0.5)
+        self.wait(0.5)
+
+        self.play(
+            FadeOut(y_seg2),
+            FadeOut(x_seg2),
+            FadeOut(drop_y2),
+            FadeOut(drop_x2),
+            FadeOut(adj_lab2),
+            FadeOut(opp_lab2),
+            FadeOut(arc2_fixed),
+            FadeOut(theta_lab2_fixed),
+            FadeOut(step5),
+            FadeOut(step6),
+            FadeOut(step7),
+            FadeOut(note),
+            FadeOut(e2_coord),
+            run_time=0.4,
+        )
+
+        # ===== ④ 符号列：R(θ) = [ e₁'  e₂' ] =====
+        step8 = T("④ 旋转矩阵以 e₁'、e₂' 为列", font_size=16).move_to(text_anchor)
+        self.play(Write(step8), run_time=0.5)
+
+        param_formula = MathTex(
+            r"R(\theta) = \begin{bmatrix} e_1' & e_2' \end{bmatrix}",
+            substrings_to_isolate=[r"e_1'", r"e_2'"],
+            font_size=40,
+        ).next_to(step8, DOWN, buff=0.4, aligned_edge=LEFT)
+        param_formula.set_color_by_tex(r"e_1'", RED)
+        param_formula.set_color_by_tex(r"e_2'", GREEN)
+
+        self.play(Write(param_formula), run_time=0.9)
+        self.wait(0.4)
+
+        # ===== ⑤ 代入参数式 =====
+        step9 = T("⑤ 代入参数式：", font_size=16).next_to(param_formula, DOWN, buff=0.35, aligned_edge=LEFT)
+        self.play(Write(step9), run_time=0.4)
+
+        param_sub1 = MathTex(
+            r"e_1':\ x = \cos\theta,\ \ y = \sin\theta",
+            font_size=28,
+            color=RED,
+        ).next_to(step9, DOWN, aligned_edge=LEFT, buff=0.2)
+        param_sub2 = MathTex(
+            r"e_2':\ x = -\sin\theta,\ \ y = \cos\theta",
+            font_size=28,
+            color=GREEN,
+        ).next_to(param_sub1, DOWN, aligned_edge=LEFT, buff=0.15)
+
+        self.play(Write(param_sub1), run_time=0.5)
+        self.play(Write(param_sub2), run_time=0.5)
+        self.wait(0.4)
+
+        # ===== ⑥ 展开成矩阵 =====
+        step10 = T("⑥ 写成矩阵", font_size=16).next_to(param_sub2, DOWN, buff=0.35, aligned_edge=LEFT)
+
+        final_formula = MathTex(
+            r"R(\theta) = \begin{bmatrix} "
+            r"\textcolor[HTML]{FC6255}{\cos\theta} & "
+            r"\textcolor[HTML]{83C167}{-\sin\theta} \\ "
+            r"\textcolor[HTML]{FC6255}{\sin\theta} & "
+            r"\textcolor[HTML]{83C167}{\cos\theta} "
+            r"\end{bmatrix}",
+            font_size=40,
+            tex_template=color_template,
+        ).next_to(step10, DOWN, buff=0.4, aligned_edge=LEFT)
+
+        self.play(Write(step10), run_time=0.4)
+        self.play(Write(final_formula), run_time=1.0)
+        self.wait(2.0)
+
+```
