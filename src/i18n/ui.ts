@@ -94,7 +94,7 @@ export const ui: Record<Language, Translation> = {
   },
   'zh': {
     title: 'KPL\'s Blog',
-    subtitle: '我，KPL，打钱。不要998，不要98，只要50块，就能救赎我的灵魂。彦祖们，不考虑一下吗？（KPL，中学生，安徽人，C/C++/Java/Python/Rust都会一点，喜欢无考试的数学，物理，化学，常年出没在各种qq群，我就是\'㊗️\'）',
+    subtitle: 'KPL，中学生，安徽人，C/C++/Java/Python/Rust都会一点，喜欢无考试的数学，物理，化学，常年出没在各种qq群，我就是\'㊗️\'',
     description: 'KPL 的个人博客，记录学习笔记与思考。',
     posts: '文章',
     tags: '标签',

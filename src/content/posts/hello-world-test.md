@@ -22,3 +22,11 @@ Now it can build posts!
 This is HelloWorld in this blog!
 
 Now lets write down your thought!
+
+如果你看到这个，祝贺！KPL 的 blog 已经完成了！
+
+现在它可以建立帖子了！
+
+这属于这个网站的 HelloWorld 了
+
+现在可以书写你的想法了！
