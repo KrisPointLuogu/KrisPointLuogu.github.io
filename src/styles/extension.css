@@ -224,3 +224,184 @@ a:target-current {
 #toc-toggle:checked ~ #toc-accordion-wrapper {
   --at-apply: '2xl:rows-[0fr]';
 }
+
+.shot-calc {
+    margin: 1.75rem 0;
+    padding: 1.25rem;
+    border: 1px solid color-mix(in srgb, var(--un-preset-theme-colors-primary, currentColor) 18%, transparent);
+    border-radius: 0.75rem;
+    background: color-mix(in srgb, var(--un-preset-theme-colors-primary, currentColor) 4%, transparent);
+    font-family: inherit;
+  }
+
+  .shot-calc__presets,
+  .shot-calc__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .shot-calc__presets {
+    margin-bottom: 1rem;
+  }
+
+  .shot-calc button {
+    padding: 0.4rem 0.75rem;
+    border: 1px solid color-mix(in srgb, var(--un-preset-theme-colors-primary, currentColor) 25%, transparent);
+    border-radius: 0.4rem;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .shot-calc button:hover {
+    border-color: var(--un-preset-theme-colors-primary, currentColor);
+    background: color-mix(in srgb, var(--un-preset-theme-colors-primary, currentColor) 8%, transparent);
+  }
+
+  .shot-calc__calc {
+    font-weight: 600;
+  }
+
+  .shot-calc__form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(11.5rem, 1fr));
+    gap: 0.75rem 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .shot-calc__form label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.85rem;
+  }
+
+  .shot-calc__form input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.4rem 0.55rem;
+    border: 1px solid color-mix(in srgb, var(--un-preset-theme-colors-primary, currentColor) 20%, transparent);
+    border-radius: 0.4rem;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 0.95rem;
+  }
+
+  .shot-calc__form input:focus {
+    outline: 2px solid color-mix(in srgb, var(--un-preset-theme-colors-primary, currentColor) 35%, transparent);
+    outline-offset: 1px;
+  }
+
+  .shot-calc__note {
+    font-size: 0.8rem;
+    opacity: 0.65;
+  }
+
+  .shot-calc__error {
+    margin-top: 0.75rem;
+    color: #c0392b;
+    font-size: 0.9rem;
+  }
+
+  .shot-calc__results {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid color-mix(in srgb, var(--un-preset-theme-colors-primary, currentColor) 15%, transparent);
+  }
+
+  .shot-calc__main {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .shot-calc__main span {
+    font-size: 0.9rem;
+    opacity: 0.75;
+  }
+
+  .shot-calc__main strong {
+    font-size: 1.8rem;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  .shot-calc__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+    gap: 0.5rem 1rem;
+    margin: 0;
+  }
+
+  .shot-calc__grid div {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    border-bottom: 1px dashed color-mix(in srgb, var(--un-preset-theme-colors-primary, currentColor) 12%, transparent);
+    padding-bottom: 0.25rem;
+    font-size: 0.85rem;
+  }
+
+  .shot-calc__grid dt {
+    opacity: 0.7;
+  }
+
+  .shot-calc__grid dd {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .shot-calc__inverse {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px dashed color-mix(in srgb, var(--un-preset-theme-colors-primary, currentColor) 18%, transparent);
+  }
+
+  .shot-calc__inverse-title {
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .shot-calc__inverse-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    align-items: end;
+    gap: 0.75rem 1rem;
+  }
+
+  .shot-calc__inverse-row label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.85rem;
+  }
+
+  .shot-calc__inverse-row input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.4rem 0.55rem;
+    border: 1px solid color-mix(in srgb, var(--un-preset-theme-colors-primary, currentColor) 20%, transparent);
+    border-radius: 0.4rem;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 0.95rem;
+  }
+
+  .shot-calc__inverse-row input:focus {
+    outline: 2px solid color-mix(in srgb, var(--un-preset-theme-colors-primary, currentColor) 35%, transparent);
+    outline-offset: 1px;
+  }
+
+  .shot-calc__inverse-out {
+    margin-top: 0.75rem;
+    font-size: 0.95rem;
+  }

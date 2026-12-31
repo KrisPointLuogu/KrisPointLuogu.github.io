@@ -42,9 +42,9 @@ abbrlink: "my-opinion-to-rotation-matrix"
 
 它导致**你只需要记录两个基向量 $\vec{i}$ 和 $\vec{j}$ 变换后的位置，其余向量都会随之而动**
 
-![基向量 i、j 和向量 v = -i + 2j](../_images/Matrix.png)
+![基向量 i、j 和向量 v = -i + 2j](../images/Matrix.png)
 
-![向量变换时，只需要看基向量变换后的位置](../_images/Matrix2.png)
+![向量变换时，只需要看基向量变换后的位置](../images/Matrix2.png)
 
 利用这个思路，对于一个向量 $a\vec{i} + b\vec{j}$，我们只需要取出 $\vec{i}, \vec{j}$ 来先进行变换，之后把对应的 $a, b$ 乘对应的向量，最后把结果相加，经过变换后的向量就出来了
 
@@ -56,7 +56,7 @@ $$ T(\vec{x}) = A\vec{x} = \vec{x}' $$
 
 而对 $\vec{i}, \vec{j}$ 做的变换，可以写成如下形式：
 
-![矩阵乘向量的展开：x 乘第一列加 y 乘第二列](../_images/Matrix3.png)
+![矩阵乘向量的展开：x 乘第一列加 y 乘第二列](../images/Matrix3.png)
 
 $$
 \begin{bmatrix}
