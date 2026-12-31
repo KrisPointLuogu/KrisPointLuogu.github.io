@@ -94,7 +94,7 @@ export const ui: Record<Language, Translation> = {
   },
   'zh': {
     title: 'KPL\'s Blog',
-    subtitle: 'KPL，中学生，安徽人，C/C++/Java/Python/Rust都会一点，喜欢无考试的数理化，无聊时没有事情做，一忙起来什么都想做',
+    subtitle: 'KPL，中学生，安徽人，C/C++/Java/Python/Rust都会一点，喜欢无考试的数理化，无聊时没有事情做，一忙起来什么都想做，QQ群：1142263428，这个群目前没人，欢迎来玩',
     description: 'KPL 的个人博客，记录学习笔记与思考。',
     posts: '文章',
     tags: '标签',

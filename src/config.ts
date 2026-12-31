@@ -6,7 +6,7 @@ export const themeConfig: ThemeConfig = {
     // site title
     title: 'KPL\'s Blog',
     // site subtitle
-    subtitle: 'KPL，中学生，安徽人，C/C++/Java/Python/Rust都会一点，喜欢无考试的数理化，无聊时没有事情做，一忙起来什么都想做',
+    subtitle: 'KPL，中学生，安徽人，C/C++/Java/Python/Rust都会一点，喜欢无考试的数理化，无聊时没有事情做，一忙起来什么都想做，QQ群：1142263428，这个群目前没人，欢迎来玩',
     // site description
     description: 'KPL 的个人博客，记录学习笔记与思考。',
     // use i18n title/subtitle/description from src/i18n/ui.ts instead of static ones above
