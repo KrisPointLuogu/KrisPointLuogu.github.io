@@ -21,16 +21,16 @@ abbrlink: "two-hand-shot-put-air-drag-model"
 
 ## 含二次空气阻力的运动方程
 
-对质量 $m$、速度 $\mathbf v=(v_x,v_y)$ 的球体，牛顿第二定律 $ ( F = ma ) $ ：
+对质量 $m$、速度 $\vec{v}=(v_x,v_y)$ 的球体，牛顿第二定律 $ ( \vec{F} = m\vec{a} ) $ ：
 
 $$
-m\frac{d\mathbf v}{dt}=m\mathbf g+\mathbf F_D
+m\frac{d\vec{v}}{dt}=m\vec{g}+\vec{F}_D
 $$
 
-取 $x$ 水平、$y$ 竖直向上，$\mathbf g=(0,-g)$。空气阻力方向与速度相反。在牛顿阻力区（惯性主导，$Re\gtrsim 10^3$）下，阻力大小与速率的平方成正比：
+取 $x$ 水平、$y$ 竖直向上，$\vec{g}=(0,-g)$。空气阻力方向与速度相反。在牛顿阻力区（惯性主导，$Re\gtrsim 10^3$）下，阻力大小与速率的平方成正比：
 
 $$
-F_D=\frac12 \rho_{\rm air} C_D A v^2,\qquad v=|\mathbf v|
+F_D=\frac12 \rho_{\rm air} C_D A v^2,\qquad v=|\vec{v}|
 $$
 
 其中 $A$ 是球的迎风投影面积，$C_D$ 是阻力系数。分量形式：
