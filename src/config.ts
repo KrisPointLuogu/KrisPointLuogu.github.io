@@ -185,6 +185,10 @@ export const themeConfig: ThemeConfig = {
         name: 'QQ: 3631313260',
         url: 'mailto:3631313260@qq.com',
       },
+      {
+        name: '萌ICP备20270210号',
+        url: 'https://icp.gov.moe/20270210.html',
+      },
     ],
     // year of website start
     startYear: 2026,
